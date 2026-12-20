@@ -138,5 +138,49 @@ blockquote{margin:1.1em 0 1.1em 1em;padding:.05em 0 .05em 1.1em;border-left:2px 
 <p>Kemudian, etnografi kontemporer bisa dikatakan melaksanakan sulih suara budaya ketika membawa bersama bagian-bagian dan keseluruhan, data dan teori. <strong class="key">Orang-orang Indonesia yang gay dan lesbi berurusan dengan sulih suara budaya sewaktu mereka mewujudkan subyektivitas-subyektivitas seksualnya; mereka menunjukkan bahwa bukan “tradisi Indonesia asli” merupakan kebohongan, tetapi bahwa keaslian ini merupakan sesuatu yang dibentuk, yang dikonstruksikan melalui keterlibatan aktif dengan dunia yang penuh ketidakadilan. Dan bila tradisi dan penerimaan tidak didapatkan tetapi dikonstruksikan, mereka bisa diperjuangkan dan ditransformasikan.</strong> Gelanggang sudah tentu tidak seimbang—belum terjadi bahwa orang-orang Indonesia yang gay dan lesbi menjadi anggota masyarakat Indonesia yang diterima sepenuhnya namun tetap merupakan gelanggang, dan di sana ada ruang untuk perubahan. <strong class="key">Hal serupa adalah, bahkan dalam dunia yang sudah terglobalisasi, kebudayaan non-Barat tidak ditakdirkan dengan status pertunjukan ulangan, bahkan ketika menghadapi hegemoni Barat.</strong></p>
 </article></main>
 </div>
+
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
 </body>
 </html>

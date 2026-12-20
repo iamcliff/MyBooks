@@ -119,5 +119,49 @@ li:target {outline:1px solid var(--rule); outline-offset:.3rem;}
 <li id="note-4-1"><p><span aria-hidden="true" data-reference="Bdk. Karl Marx, “The Greed for Surplus-Labor,” "></span><span aria-hidden="true" data-reference="Capital" style="font-style:italic"></span><span aria-hidden="true" data-reference=", diterjemahkan oleh Samuel Moore dan Edward Aveling (New York: International Publishers, 1970), jil. 1, bab 10, 2, hlm. 235–43."></span> <a class="back" href="#ref-4-1" aria-label="Kembali ke penanda catatan kaki 1">↩</a></p></li>
 </ol></aside></section>
 </article></main></div>
+
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
 </body>
 </html>

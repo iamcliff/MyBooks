@@ -53,6 +53,10 @@
       .wrap { width: min(36rem, calc(100% - 2rem)); }
       .shelf { grid-template-columns: 1fr; }
     }
+    .chapters li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .chapters li:has(input:checked) { background: #e8ede3; }
+    .reading-check { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+    .reading-check input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--green); cursor: pointer; }
   </style>
 </head>
 <body>
@@ -79,14 +83,14 @@
       </summary>
       <div class="chapters">
         <ul>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%201%20-%20G%20Archipelago.html">Bab 1</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%202%20-%20G%20Archipelago.html">Bab 2</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%203%20-%20G%20Archipelago.html">Bab 3</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%204%20-%20G%20Archipelago.html">Bab 4</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%205%20-%20G%20Archipelago.html">Bab 5</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%206%20-%20G%20Archipelago.html">Bab 6</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%207%20-%20G%20Archipelago.html">Bab 7</a></li>
-      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%208%20-%20G%20Archipelago.html">Bab 8</a></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%201%20-%20G%20Archipelago.html">Bab 1</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 1 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%202%20-%20G%20Archipelago.html">Bab 2</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 2 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%203%20-%20G%20Archipelago.html">Bab 3</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 3 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%204%20-%20G%20Archipelago.html">Bab 4</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 4 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%205%20-%20G%20Archipelago.html">Bab 5</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 5 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%206%20-%20G%20Archipelago.html">Bab 6</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 6 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%207%20-%20G%20Archipelago.html">Bab 7</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 7 sebagai sudah dibaca"></label></li>
+      <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%208%20-%20G%20Archipelago.html">Bab 8</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bab 8 sebagai sudah dibaca"></label></li>
     </ul>
         <a class="source" href="https://press.princeton.edu/books/ebook/9781400844050/the-gay-archipelago">Sumber metadata</a>
       </div>
@@ -107,16 +111,16 @@
       </summary>
       <div class="chapters">
         <ul>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%201-4.html">Part 1 1-4</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%205-10.html">Part 1 5-10</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%2011-13.html">Part 1 11-13</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%2014-end.html">Part 1 14-end</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%201-4.html">Part 2 1-4</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%205-8.html">Part 2 5-8</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part2%208-12.html">Part2 8-12</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%2012%20-%20Part%203%205.html">Part 2 12 - Part 3 5</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%205-8.html">Part 3 5-8</a></li>
-      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%209-END.html">Part 3 9-END</a></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%201-4.html">Part 1 1-4</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 1 1-4 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%205-10.html">Part 1 5-10</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 1 5-10 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%2011-13.html">Part 1 11-13</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 1 11-13 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%2014-end.html">Part 1 14-end</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 1 14-end sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%201-4.html">Part 2 1-4</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 2 1-4 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%205-8.html">Part 2 5-8</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 2 5-8 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part2%208-12.html">Part2 8-12</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part2 8-12 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%202%2012%20-%20Part%203%205.html">Part 2 12 - Part 3 5</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 2 12 - Part 3 5 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%205-8.html">Part 3 5-8</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 3 5-8 sebagai sudah dibaca"></label></li>
+      <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%209-END.html">Part 3 9-END</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 3 9-END sebagai sudah dibaca"></label></li>
     </ul>
         <a class="source" href="https://www.dukeupress.edu/insult-and-the-making-of-the-gay-self">Sumber metadata</a>
       </div>
@@ -137,11 +141,11 @@
       </summary>
       <div class="chapters">
         <ul>
-      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%201.html">Part 1</a></li>
-      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_2.html">Part 2</a></li>
-      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%203.html">Part 3</a></li>
-      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_4.html">Part 4</a></li>
-      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_5.html">Part 5</a></li>
+      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%201.html">Part 1</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 1 sebagai sudah dibaca"></label></li>
+      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_2.html">Part 2</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 2 sebagai sudah dibaca"></label></li>
+      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%203.html">Part 3</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 3 sebagai sudah dibaca"></label></li>
+      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_4.html">Part 4</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 4 sebagai sudah dibaca"></label></li>
+      <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_5.html">Part 5</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Part 5 sebagai sudah dibaca"></label></li>
     </ul>
         <a class="source" href="https://www.jstor.org/stable/j.ctvct00cf">Sumber metadata</a>
       </div>
@@ -162,11 +166,11 @@
       </summary>
       <div class="chapters">
         <ul>
-      <li><a href="./La%20Volonte%20de%20Savoir/Part1.html">Bagian 1</a></li>
-      <li><a href="./La%20Volonte%20de%20Savoir/Part2.html">Bagian 2</a></li>
-      <li><a href="./La%20Volonte%20de%20Savoir/Part3.html">Bagian 3</a></li>
-      <li><a href="./La%20Volonte%20de%20Savoir/Part4.html">Bagian 4</a></li>
-      <li><a href="./La%20Volonte%20de%20Savoir/Part5.html">Bagian 5</a></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part1.html">Bagian 1</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bagian 1 sebagai sudah dibaca"></label></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part2.html">Bagian 2</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bagian 2 sebagai sudah dibaca"></label></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part3.html">Bagian 3</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bagian 3 sebagai sudah dibaca"></label></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part4.html">Bagian 4</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bagian 4 sebagai sudah dibaca"></label></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part5.html">Bagian 5</a><label class="reading-check"><input type="checkbox" data-reading-check aria-label="Tandai Bagian 5 sebagai sudah dibaca"></label></li>
     </ul>
         <a class="source" href="https://catalogue.bnf.fr/ark:/12148/cb34698308b">Sumber metadata</a>
       </div>
@@ -177,6 +181,30 @@
       const showFallback = () => { cover.hidden = true; };
       cover.addEventListener('error', showFallback);
       if (cover.complete && !cover.naturalWidth) showFallback();
+    }
+    for (const checkbox of document.querySelectorAll('[data-reading-check]')) {
+      const reading = checkbox.closest('li').querySelector('a');
+      const book = checkbox.closest('details').querySelector('.title').textContent;
+      const key = 'mybooks:read:' + reading.getAttribute('href');
+      checkbox.setAttribute('aria-label', 'Tandai ' + reading.textContent + ' dari ' + book + ' sebagai sudah dibaca');
+
+      try {
+        checkbox.checked = localStorage.getItem(key) === '1';
+      } catch {
+        // The checkbox still works for this visit if browser storage is unavailable.
+      }
+
+      checkbox.addEventListener('change', () => {
+        try {
+          if (checkbox.checked) {
+            localStorage.setItem(key, '1');
+          } else {
+            localStorage.removeItem(key);
+          }
+        } catch {
+          // Keep the selected state visible for this visit.
+        }
+      });
     }
   </script>
 </body>

@@ -111,4 +111,48 @@
 <p>Sebelum pertemuannya tersebut, orang Barat yang dibayangkan Sucipto tidak memiliki hasrat terhadap sesama gender. Bahkan setelah sadar bahwa seorang kolonial Barat juga bisa memiliki nafsu seperti ini, Sucipto tidak merasa sama dengan dia. Dia beranggapan orang Barat hanya tertarik dalam seks dibayar, tidak mampu memiliki cinta yang Sucipto bisa berbagi dengan para lelaki Jawa lain. Sucipto melihat homoseksualitasnya pada tahun 1920an sebagai fenomena lokal Jawa. Dia juga melihatnya sebagai tidak bisa dicampurkan dengan perkawinan, dan mendorong teman-teman Jawanya untuk tidak menikah. <strong class="gagasan">Dengan hidup pada zaman penjajahan Belanda, dia tidak membayangkan dirinya sebagai bagian dari komunitas nasional atau transnasional, tetapi dalam beberapa hal subyektivitasnya lebih dekat dengan subyektivitas gay orang Barat masa kini dibandingkan dengan subyektivitas gay orang Indonesia masa kini, karena orang Indonesia gay pada umumnya menikah, sedangkan orang gay Barat tidak.</strong> Jelas, sebuah teori globalisasi yang menuntut bahwa segala sesuatunya menjadi lebih sama dengan berjalannya waktu adalah tidak cukup. <strong class="gagasan">Subyektivitas gay dan lesbi kontemporer bukan hanya titik akhir evolusioner dari subyektivitas Sucipto.</strong> <strong class="gagasan">Mereka merupakan sebuah sulih suara budaya, sebuah meng-Indonesiakan wacana-wacana Barat tentang homoseksualitas.</strong></p>
 <p>Sementara “hasrat untuk sesama” kaum gay dan lesbi Indonesia dan keinginannya untuk menikah “secara heteroseksual” mungkin seakan-akan sangat berbeda—yang satu adalah inti identitas, dan yang kedua ditanamkan oleh masyarakat—hasrat-hasrat ini merupakan bagian dari dunia gay, lesbi dan “normal,” yang semua terpengaruh oleh kebudayaan nasional Indonesia. <strong class="gagasan">Nafsu seksual merupakan sumber kenikmatan dan mempunyai arti besar bagi kebanyakan orang Indonesia yang gay (bahkan bila kadang-kadang hanya dilakukan dalam fantasi, dan juga menjadi sumber kesedihan dan patah hati), tetapi tidaklah selalu sentral terhadap kedirian.</strong> Dalam pemikiran Barat, seksualitas telah dilihat sebagai azas tunggal yang menghidupkan setiap aspek kehidupan seseorang. Foucault <span class="citation" aria-hidden="true" data-citation="(1978)"></span> mengidentifikasikan hal ini sebagai bangkitnya wacana “pengakuan” dan mencatat bahwa seksualitas gay dan lesbian modern tetap mempunyai pandangan tentang seksualitas ini, seperti diungkap dalam konsep tentang “ coming out.”</p>
 <p>Kaum gay dan lesbi Indonesia telah mensulih-suarakan wacana nasional dengan konsep homoseksualitas yang berasal dari luar Indonesia. Itu sebabnya posisi-posisi subyek gay dan lesbi tidak dietnolokalisasikan, mengapa diterima oleh masyarakat begitu penting, dan mengapa isu-isu tentang cinta dan perkawinan mengambil bentuk-bentuk tertentu. <strong class="gagasan">Nafsu gay dan lesbi biasanya muncul sebagai pulau nafsu antara pulau kehidupan lain, dicocokkan dengan dunia gay atau lesbi daripada mencari untuk “keluar” ke dunia “normal.”</strong> Dengan mengingat kembali tentang arti “sama” yang bermacam-macam, cinta gay dan lesbi merupakan suatu “nafsu terhadap sesama” dan juga hasrat untuk “bersama dengan” orang lain di dunia gay atau lesbi. <strong class="gagasan">Dalam menikah secara heteroseksual, kaum gay dan lesbi Indonesia ingin menjadi “sama” sebagai orang Indonesia “normal,” “bersama dengan” mereka dalam kebudayan nasional yang mereka sebetulnya lambangkan.</strong></p>
-</article></main></div></body></html>
+</article></main></div>
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
+</body></html>

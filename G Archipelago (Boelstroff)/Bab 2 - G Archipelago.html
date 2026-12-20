@@ -101,4 +101,48 @@
 <p><strong class="key">Posisi subyek waria jauh lebih dikenal dalam Indonesia kontemporer daripada PTE apa saja, atau daripada posisi-posisi subyek gay dan lesbi itu sendiri.</strong> <strong class="key">Sebenarnya setiap orang Indonesia tahu apa arti “banci” atau “bencong” (istilah dengan nada menghina terhadap waria).</strong> Nampaknya posisi subyek waria terwujud abad pertengahan sembilanbelas di daerah-daerah metropolitan (“banci,” istilah yang kini umum untuk “waria,” tidak muncul pada versi-versi sejarah Serat Centhini pada awal abad sembilanbelas <span class="citation" aria-hidden="true" data-citation="[Anderson 2001:xiv]"></span>. Dari awal dianggap bahwa waria bisa ditemukan di mana saja di nusantara, dan dari awal waria diasosiasikan tidak dengan ritual namun dengan hiburan budaya populer, penjualan komoditas kecil, dan pekerjaan seks.</p>
 <p><strong class="key">Karena posisi subyek waria sangat dikenal, kebanyakan waria mulai mengidentifikasikan diri sebagai waria waktu masih anak-anak.</strong> <strong class="key">Kita tidak bisa menjadi waria bila kita telah lahir dengan memiliki vagina: subyektivitas waria merupakan sifat tubuh lelaki.</strong> <strong class="key">Waria jarang menganggap diri mereka sendiri sebagai “gender ketiga,” tetapi melihat diri mereka sendiri sebagai laki-laki dengan jiwa perempuan, makanya berdandan seperti perempuan dan tertarik pada laki-laki.</strong> Mereka biasanya hanya berhubungan seks dengan laki-laki “sejati,” dan merupakan kelas utama orang-orang di luar orang cacat yang tidak didorong untuk menikah secara heteroseksual. Banyak waria menikmati hubungan seks secara anal yang dilakukan oleh pasangan lelakinya, namun jelas dari data wawancara, demikian juga penelitian sikap seksual yang berhubungan dengan HIV/AIDS, waria sering memasukkan penis ke pasangan lelakinya <span class="citation" aria-hidden="true" data-citation="(Oetomo 2000)"></span>. Dalam perbandingannya dengan rezim seksual activo/pasivo yang dihubungkan dengan banyak orang Amerika Latin, di mana penetrasi yang dihubungkan dengan maskulinitas, sementara dipenetrasi dihubungkan dengan keperempuanan <span class="citation" aria-hidden="true" data-citation="(lihat Kulick 1998: bab 3)"></span>, ternyata di Indonesia penampilan jasmaniah lebih penting dibandingkan tindakan seksual dalam menentukan gender; pola pikiran tersebut sering muncul di seluruh Asia Tenggara <span class="citation" aria-hidden="true" data-citation="(lihat Manalansan 2003:26)"></span>.</p>
 <p>Sebelum akhir tahun 1970an, para waria berdandan seperti perempuan terutama pada malam hari atau di panggung, namun saat ini kebanyakan waria berdandan seperti perempuan sepanjang hari, dan banyak yang memasukkan hormon perempuan ke tubuh (dalam bentuk pil KB) atau melalui suntikan silikon untuk membuat tubuh mereka lebih nampak feminin. <strong class="key">Mereka jarang melakukan operasi kelamin, bukan hanya karena mahal biayanya tetapi juga faktanya akhirnya mereka melihat diri mereka sendiri sebagai laki-laki.</strong> Sampai tahun 2000an waria semakin nampak dalam kehidupan publik, dari peran sehari-hari mereka sebagai ahli kecantikan sampai ke penampilan mereka dalam pertunjukan-pertunjukan televisi. <strong class="key">Kenampakan ini belum diterjemahkan langsung dalam penerimaan, tetapi menggarisbawahi tentang bagaimana para waria ini memberikan kontribusi terhadap pandangan seksual yang kompleks terhadap nusantara gay telah mengambil bentuk.</strong></p>
-</article></main></div></body></html>
+</article></main></div>
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
+</body></html>

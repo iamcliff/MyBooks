@@ -446,4 +446,48 @@ h1,h2,h3{color:var(--heading);line-height:1.4;font-weight:700;scroll-margin-top:
 <p class="reference-entry"><span class="reference" aria-hidden="true" data-reference="Huwedi, Fahmi. 1993. Lil-Islām wa dimuqrāṭiyya. Cairo: Markaz al-ahram lil-tarjama wal-nashr." title="Bacaan OCR sumber: Huwedi, Fahmi. 1993 . Lil..-Isla wa drmuqraP, Cairo: Markaz al.-ahram lil..tarj ama wal..nashr." data-source-ocr="Huwedi, Fahmi. 1993 . Lil..-Isla wa drmuqraP, Cairo: Markaz al.-ahram lil..tarj ama wal..nashr."></span></p>
 <p class="reference-entry"><span class="reference" aria-hidden="true" data-reference="———. 1995. ʿan fī al-… wal-muʿāshira. al-Ahram, September 26, 11." title="Bacaan OCR sumber: 1995 . ean fi al.- wal--mueashira. al..Ahram, September 26, 11 ." data-source-ocr="1995 . ean fi al.- wal--mueashira. al..Ahram, September 26, 11 ."></span></p>
 <p class="reference-entry"><span class="reference" aria-hidden="true" data-reference="Ibn Khaldun. 1958. The Muqaddimah: An Introduction to History. Trans. F. Rosenthal. New York: Pantheon Books."></span></p>
-<p class="reference-entry"><span class="reference" aria-hidden="true" data-reference="Ibrahim, Youssef. 1994. France bans Muslim scarf in its schools: Says girls&#x27; attire violates secularism. New York Times, September 11, 4."></span></p></article></main></div></body></html>
+<p class="reference-entry"><span class="reference" aria-hidden="true" data-reference="Ibrahim, Youssef. 1994. France bans Muslim scarf in its schools: Says girls&#x27; attire violates secularism. New York Times, September 11, 4."></span></p></article></main></div>
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
+</body></html>

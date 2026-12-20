@@ -104,4 +104,48 @@
 <p><strong class="key">Bagi kebanyakan kaum gay dan lesbi Indonesia, kepercayaan agama penting, tetapi segelintir dari mereka bisa atau berharap untuk menghubungkan kepercayaan tersebut dengan dunia gay atau lesbi (saya mendiskusikan tentang kaum gay Muslim secara lebih luas dalam Boellstorff 2007, Bab 4).</strong> Dalam Indonesia pascakolonial, agama selalu hadir, tidak pernah sematamata hanya merupakan masalah kepercayaan personal. Agama dihubungkan dengan keluarga, masyarakat, dan negara, yakni dengan Pancasila yang meyakini adanya “Tuhan yang Maha Esa.” Untuk mengerti peran agama dalam dunia-dunia gay dan lesbi, seharusnya membedakan doktrin yang resmi dari pengalaman keagamaan sehari-hari. Kaum gay dan lesbi Indonesia menemukan bidang agama disamakan dengan dunia “normal.” Namun ketika mereka menjalankan hidupnya dalam dunia-dunia gay dan lesbi, orang-orang Indonesia ini tidak meninggalkan keyakinan mereka. Akibatnya, ada keperluan untuk menafsirkan pengalaman keagamaan gay dan lesbi dengan pendekatan yang sadar atas bagaimana doktrin melintas dan diinterpretasikan secara baru dalam kontekskonteks yang berbeda.</p>
 <p><strong class="key">Dalam Islam, agama yang dianut oleh kebanyakan kaum gay dan lesbi Indonesia, konsep sentral untuk mengorganisir seksualitas adalah pernikahan antara lelaki dan perempuan.</strong> Kalau ditanyakan secara langsung, kebanyakan orang Indonesia menjawab bahwa Islam tidak menyetujui hubungan seks antar lelaki atau antar perempuan. Namun pada praktiknya, secara bersejarah homoseksualitas belum terlalu dipedulikan dalam pemikiran Islamik Indonesia. <strong class="key">Sementara pemikiran Islamik mengakui bahkan merayakan seksualitas perempuan, selama terkontrol dengan tepat, perempuan sering dipahami sebagai penerima seksualitas, bukannya pemrakarsa.</strong> Karena homoseksualitas dalam Islam cenderung didefinisikan sebagai penetrasi penis-anus, kurang jelas apa berbagai praktek erotis di antara perempuan patut disebut sebagai “seks.” Banyak kaum lesbi Muslim menderita karena merasa berdosa. Namun perempuan lesbi di seluruh Indonesia menemukan caranya untuk hidup di antara keyakinan dan hasrat, bila tidak rekonsiliasi, dari tomboi yang berdoa di sisi lelaki dari mesjid sampai memutuskan bahwa hasrat mereka merupakan kehendak Tuhan <span class="citation" aria-hidden="true" data-citation="(Prawirakusumah dan Ramadhan 1988:427, 122, 250)"></span>.</p>
 <p><strong class="key">Seperti kaum lesbi Muslim, kaum gay Muslim cenderung mempunyai satu dari dua pendapat sehubungan dengan seksualitas mereka.</strong> <strong class="key">Salah satu ekstrim adalah mereka yang melihat seksualitas mereka sebagai dosa besar.</strong> Seorang gay Muslim di Bali, mengutip cerita tentang Lot, mengatakan: “Menjadi gay merupakan dosa besar dalam Islam, salah satu dosa yang tidak bisa diampuni.” Walaupun begitu, kebanyakan responden gay Muslim saya tidak melihat bahwa menjadi gay sebagai dosa, atau memahaminya sebagai dosa kecil yang cepat diampuni Tuhan. Dasar pola pikiran lelaki ini adalah keyakinan dalam kemahakuasaan dan kemahatahuan Tuhan. <strong class="key">Dengan tahu bahwa Tuhan tahu segalanya, bijaksana dan bermurah hati, kebanyakan gay Muslim Indonesia menyimpulkan bahwa mereka diciptakan menjadi gay oleh Tuhan, dan bahwa subyektivitas serta praktik seksual mereka bukanlah dosa.</strong> Menurut pandangan ini, nafsu ditanamkan dalam masing-masing orang oleh Tuhan dan mewakili suatu kekuatan yang tidak bisa diingkari, yang tidak bisa disangkal. Pandangan tentang nafsu ini merupakan pandangan umum di antara orang Muslim Indonesia <span class="citation" aria-hidden="true" data-citation="(Siegel 1969; S. Brenner 1998:149-157)"></span>. Kaum gay dan lesbi Indonesia menghadapi ujian-ujian keyakinan ini sedangkan mereka menghadapi tantangan kehidupan mereka yang lain, dan melalui praktik-praktik kedirian, mereka menemukan cara untuk hidup di nusantara gay.</p>
-</article></main></div></body></html>
+</article></main></div>
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
+</body></html>

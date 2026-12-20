@@ -102,4 +102,48 @@
 <figure><figcaption>Gambar 5–3. Wacana persimpangan global, nasional dan lokal. Simbol GAYa Dewata (aslinya dalam warna merah).</figcaption></figure>
 <p><strong class="key">Untuk meneliti tentang bagaimana wacana negara membentuk sesuatu yang dianggap sangat pribadi, seperti seksualitas, perlu mencari arti yang tersembunyi dan meramalkan pola pikiran yang mungkin tidak dibicarakan secara langsung.</strong> Namun situasi terjadi di mana logika-logika ini—ide tentang dunia gay, misalnya—sangat kentara, walaupun hanya bila dalam ucapan singkat yang biasanya lewat tanpa diperhatikan. Doel, seorang lelaki gay dari Surabaya, telah terbang ke Makassar pada bulan Juli 2002 untuk bertemu dengan sebuah organisasi gay. Suatu siang kami menemani satu kelompok yang terdiri dari sekitar tiga puluh lelaki gay ke latihan bola voli di sebuah lapangan besar dekat masjid Azhar. Sekitar sepuluh meter dari kami, ada sekelompok lelaki lain yang main bola voli. Doel sedang duduk di sebelah saya menonton teman-teman gay kami bermain, ketika dia tiba-tiba berdiri dan berkata: “Orang-orang di sana berbicara bahasa Jawa!” Karim yang duduk di dekatnya mengatakan: “Ya, mereka orang Jawa yang bekerja di pasar.” Kemudian dia menambahkan dengan bergurau, “Doel, kamu harus ke sana dengan mereka. Soalnya kamu orang Jawa!”</p>
 <p><strong class="key">Saya merasa kebanyakan kaum gay dan lesbi Indonesia akan mengerti mengapa Doel hanya menengok ke kami dan tersenyum: “Di sini dunia saya.”</strong></p>
-</article></main></body></html>
+</article></main>
+<script id="mybooks-reading-position">
+(() => {
+  const key = 'mybooks:position:' + location.pathname;
+  let lastSavedPosition;
+  let saveTimer;
+
+  function savePosition() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    const position = Math.max(0, window.scrollY);
+    if (position === lastSavedPosition) return;
+
+    try {
+      localStorage.setItem(key, String(position));
+      lastSavedPosition = position;
+    } catch {
+      // Reading remains available if browser storage is disabled.
+    }
+  }
+
+  window.addEventListener('load', () => {
+    try {
+      const savedPosition = Number(localStorage.getItem(key));
+      // Respect section links and any position already restored by the browser.
+      if (!location.hash && window.scrollY === 0 &&
+          Number.isFinite(savedPosition) && savedPosition > 0) {
+        window.scrollTo({ top: savedPosition, behavior: 'instant' });
+      }
+    } catch {
+      // Open the page normally if browser storage is disabled.
+    }
+
+    window.addEventListener('scroll', () => {
+      saveTimer ??= setTimeout(savePosition, 250);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') savePosition();
+    });
+    window.addEventListener('pagehide', savePosition);
+  }, { once: true });
+})();
+</script>
+</body></html>

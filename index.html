@@ -1,28 +1,85 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rak Bacaan | MyBooks</title>
-<style>
-  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-  body { margin: 0; line-height: 1.5; }
-  main { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
-  details { border: 1px solid GrayText; border-radius: .75rem; margin: 1rem 0; }
-  summary { cursor: pointer; padding: 1rem; font-weight: 700; }
-  summary span { display: block; margin: .25rem 0 0 1.25rem; font-size: .875rem; font-weight: 400; }
-  ul { padding: 0 1rem 0 2.75rem; }
-  a { display: block; padding: .5rem .125rem; overflow-wrap: anywhere; }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rak Bacaan | MyBooks</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      --paper: #f5f1e8;
+      --ink: #242821;
+      --muted: #515b50;
+      --green: #244638;
+      --line: #dfd9cc;
+      --card: #fffcf6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+    header { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem); border-bottom: 1px solid var(--line); }
+    .brand, .author { margin: 0; color: var(--green); font-size: .78rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    h1, .title { font-family: Georgia, serif; font-weight: 500; }
+    h1 { margin: .25rem 0 .5rem; font-size: clamp(3rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.055em; }
+    .total { color: var(--muted); margin: 1rem 0 0; }
+    .shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; padding-block: clamp(1.5rem, 4vw, 3rem); }
+    .book { background: var(--card); border: 1px solid var(--line); border-radius: .85rem; box-shadow: 0 5px 18px #3328100b; }
+    summary { display: grid; grid-template-columns: clamp(4.5rem, 12vw, 7.5rem) minmax(0, 1fr); gap: clamp(.8rem, 2vw, 1.5rem); align-items: center; padding: clamp(.85rem, 2.4vw, 1.5rem); list-style: none; cursor: pointer; border-radius: .85rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #384d3a09; }
+    .cover { position: relative; overflow: hidden; display: grid; place-items: center; background: var(--cover); color: #24372f; aspect-ratio: 2 / 3; border-radius: .25rem; box-shadow: 0 .35rem .65rem #29251f28; font: 1.4rem Georgia, serif; }
+    .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .sage { --cover: #d4ded0; }
+    .rose { --cover: #e6d4d4; }
+    .gold { --cover: #ecdcbc; }
+    .blue { --cover: #d4e2e4; }
+    .book-info > span { display: block; }
+    .title { margin-top: .35rem; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.08; letter-spacing: -.025em; }
+    .subtitle { margin-top: .3rem; color: var(--muted); font: italic 1rem/1.3 Georgia, serif; }
+    .edition { margin-top: .55rem; color: var(--muted); font-size: .8rem; }
+    .book-info .chapter-count { display: inline-flex; align-items: center; gap: .6rem; margin-top: .8rem; padding: .22rem .65rem; border-radius: 2rem; background: #e8ede3; color: var(--green); font-size: .76rem; font-weight: 700; }
+    .chapter-count::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin-top: -.2rem; }
+    [open] .chapter-count::after { transform: rotate(225deg); margin-top: .2rem; }
+    .chapters { margin-inline: clamp(.85rem, 2.4vw, 1.5rem); padding-block: .35rem .9rem; border-top: 1px solid var(--line); }
+    .chapters ul { list-style: none; padding: 0; margin: 0 0 .6rem; }
+    .chapters li + li { border-top: 1px solid var(--line); }
+    a { color: var(--green); text-underline-offset: .17em; }
+    .chapters li a { display: block; padding: .5rem .35rem; overflow-wrap: anywhere; }
+    .chapters li a:hover { background: #384d3a09; }
+    .source { display: inline-block; padding: .3rem; font-size: .8rem; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    @media (max-width: 48rem) {
+      .wrap { width: min(36rem, calc(100% - 2rem)); }
+      .shelf { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Rak Bacaan</h1>
-  <details>
-    <summary>G Archipelago (Boelstroff) <span>8 bacaan</span></summary>
-    <ul>
+  <header>
+    <div class="wrap">
+      <p class="brand">MyBooks</p>
+      <h1>Rak Bacaan</h1>
+      <p class="total">4 buku &middot; 28 bacaan</p>
+    </div>
+  </header>
+  <main class="wrap shelf" aria-label="Daftar buku">
+    <details class="book sage">
+      <summary>
+        <span class="cover" aria-hidden="true">
+          <span>TB</span>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/a5/05/15/a5051557-16a9-3f02-8ba9-21a50fe88275/9781400844050.jpg/1200x1200wz.jpg" alt="" width="120" height="180" decoding="async" referrerpolicy="no-referrer">
+        </span>
+        <span class="book-info">
+          <span class="author">Tom Boellstorff</span>
+          <span class="title" lang="en">The Gay Archipelago</span>
+          <span class="subtitle" lang="en">Sexuality and Nation in Indonesia</span>
+          <span class="edition">Princeton University Press &middot; 2005</span>
+          <span class="chapter-count">8 bacaan</span>
+        </span>
+      </summary>
+      <div class="chapters">
+        <ul>
       <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%201%20-%20G%20Archipelago.html">Bab 1 - G Archipelago</a></li>
       <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%202%20-%20G%20Archipelago.html">Bab 2 - G Archipelago</a></li>
       <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%203%20-%20G%20Archipelago.html">Bab 3 - G Archipelago</a></li>
@@ -32,10 +89,25 @@
       <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%207%20-%20G%20Archipelago.html">Bab 7 - G Archipelago</a></li>
       <li><a href="./G%20Archipelago%20%28Boelstroff%29/Bab%208%20-%20G%20Archipelago.html">Bab 8 - G Archipelago</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Insult and the Making of the G Self (Eribon) <span>10 bacaan</span></summary>
-    <ul>
+        <a class="source" href="https://press.princeton.edu/books/ebook/9781400844050/the-gay-archipelago">Sumber metadata</a>
+      </div>
+    </details>
+    <details class="book rose">
+      <summary>
+        <span class="cover" aria-hidden="true">
+          <span>DE</span>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/f3/98/e9/f398e9b2-f33f-5096-fec9-2361d6a42bc8/9780822385493.jpg/1200x1200wz.jpg" alt="" width="120" height="180" decoding="async" referrerpolicy="no-referrer">
+        </span>
+        <span class="book-info">
+          <span class="author">Didier Eribon</span>
+          <span class="title" lang="en">Insult and the Making of the Gay Self</span>
+
+          <span class="edition">Duke University Press &middot; 2004</span>
+          <span class="chapter-count">10 bacaan</span>
+        </span>
+      </summary>
+      <div class="chapters">
+        <ul>
       <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%201-4.html">Part 1 1-4</a></li>
       <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%205-10.html">Part 1 5-10</a></li>
       <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%201%2011-13.html">Part 1 11-13</a></li>
@@ -47,17 +119,66 @@
       <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%205-8.html">Part 3 5-8</a></li>
       <li><a href="./Insult%20and%20the%20Making%20of%20the%20G%20Self%20%28Eribon%29/Part%203%209-END.html">Part 3 9-END</a></li>
     </ul>
-  </details>
-  <details>
-    <summary>Politics of Piety (Mahmood) <span>5 bacaan</span></summary>
-    <ul>
+        <a class="source" href="https://www.dukeupress.edu/insult-and-the-making-of-the-gay-self">Sumber metadata</a>
+      </div>
+    </details>
+    <details class="book gold">
+      <summary>
+        <span class="cover" aria-hidden="true">
+          <span>SM</span>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/f2/44/6b/f2446b21-d00c-bca7-4783-69f80c3df89d/9781400839919.jpg/1200x1200wz.jpg" alt="" width="120" height="180" decoding="async" referrerpolicy="no-referrer">
+        </span>
+        <span class="book-info">
+          <span class="author">Saba Mahmood</span>
+          <span class="title" lang="en">Politics of Piety</span>
+          <span class="subtitle" lang="en">The Islamic Revival and the Feminist Subject</span>
+          <span class="edition">Princeton University Press &middot; 2005</span>
+          <span class="chapter-count">5 bacaan</span>
+        </span>
+      </summary>
+      <div class="chapters">
+        <ul>
       <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%201.html">Part 1</a></li>
       <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_2.html">Part 2</a></li>
       <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part%203.html">Part 3</a></li>
       <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_4.html">Part 4</a></li>
       <li><a href="./Politics%20of%20Piety%20%28Mahmood%29/Part_5.html">Part 5</a></li>
     </ul>
-  </details>
-</main>
+        <a class="source" href="https://www.jstor.org/stable/j.ctvct00cf">Sumber metadata</a>
+      </div>
+    </details>
+    <details class="book blue">
+      <summary>
+        <span class="cover" aria-hidden="true">
+          <span>MF</span>
+          <img src="https://predanie.clients-cdnnow.ru/uploads/media/work/0001/12/thumb_11494_work_big.jpeg" alt="" width="120" height="180" decoding="async" referrerpolicy="no-referrer">
+        </span>
+        <span class="book-info">
+          <span class="author">Michel Foucault</span>
+          <span class="title" lang="fr">La Volont&eacute; de savoir</span>
+          <span class="subtitle" lang="fr">Histoire de la sexualit&eacute;, tome I</span>
+          <span class="edition">Gallimard &middot; 1976</span>
+          <span class="chapter-count">5 bacaan</span>
+        </span>
+      </summary>
+      <div class="chapters">
+        <ul>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part1.html">Bagian 1</a></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part2.html">Bagian 2</a></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part3.html">Bagian 3</a></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part4.html">Bagian 4</a></li>
+      <li><a href="./La%20Volonte%20de%20Savoir/Part5.html">Bagian 5</a></li>
+    </ul>
+        <a class="source" href="https://catalogue.bnf.fr/ark:/12148/cb34698308b">Sumber metadata</a>
+      </div>
+    </details>
+  </main>
+  <script>
+    for (const cover of document.querySelectorAll('.cover img')) {
+      const showFallback = () => { cover.hidden = true; };
+      cover.addEventListener('error', showFallback);
+      if (cover.complete && !cover.naturalWidth) showFallback();
+    }
+  </script>
 </body>
 </html>

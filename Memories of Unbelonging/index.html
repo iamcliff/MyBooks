@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memories of Unbelonging</title>
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/bookerly">
+  <style>
+html {
+  color-scheme: dark;
+  background: light-dark(#f7f3eb, #000000);
+  color: light-dark(#29251f, #e0e0e0);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+nav a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+h1, article {
+  font-family: 'Bookerly', Georgia, serif;
+}
+
+h1 {
+  margin-block: 1.5rem;
+  font-size: clamp(2.1rem, 7vw, 4rem);
+  line-height: 1.08;
+}
+
+article {
+  border-top: 1px solid light-dark(#d4cab9, #60584d);
+  font-size: 13pt;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+article h2, article h3 {
+  line-height: 1.25;
+  margin-block-start: 1.7em;
+}
+
+figure {
+  margin: 1.75rem 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+figcaption {
+  margin-block-start: .6rem;
+  font: .9rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+nav, .section-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+nav label { margin-inline-start: auto; }
+
+nav select, .copy-section {
+  font: .9rem/1.35 system-ui, sans-serif;
+  color: inherit;
+  background: light-dark(#fffaf1, #292825);
+  border: 1px solid light-dark(#867865, #9b9081);
+  border-radius: .45rem;
+  padding: .5rem .65rem;
+}
+
+.copy-section { cursor: pointer; }
+.section-heading { margin-block-start: 1.7em; }
+.section-heading h2, .section-heading h3 { margin: 0; }
+article p { margin-block: .9em; text-align: justify; hyphens: auto; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chapter-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+html[data-theme="auto"] { color-scheme: light dark; }
+main { max-width: 72rem; }
+.reader-layout { display: grid; gap: clamp(1rem, 4vw, 3rem); }
+.reading-panel {
+  min-width: 0;
+  background: light-dark(#fffbf4, #121212);
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+article { max-width: 75ch; margin-inline: auto; border: 0; }
+article h2, article h3, h1 { color: light-dark(#29251f, #fff); }
+.chapter-nav { display: block; background: light-dark(#f0e9dd, #0a0a0a); padding: 1rem; }
+.chapter-nav ul { display: block; padding-inline-start: 0; margin: .5rem 0; }
+.chapter-nav li + li { margin-block-start: .4rem; }
+.chapter-nav h2 { font-size: 1rem; margin: 0; }
+.chapter-nav p { font-size: .9rem; margin-block-end: .2rem; }
+.chapter-nav .toc-subsection { padding-inline-start: 1rem; }
+.chapter-nav a { color: light-dark(#23568e, #93c5fd); }
+[data-citation], [data-reference] {
+  color: light-dark(#535b67, #9ca3af);
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-citation]::before { content: attr(data-citation); }
+[data-reference]::before { content: attr(data-reference); }
+[data-reference] { display: block; margin-block: .8em; }
+@media (min-width: 52rem) {
+  .reader-layout { grid-template-columns: 13rem minmax(0, 1fr); align-items: start; }
+  .chapter-nav { position: sticky; top: 1rem; max-height: calc(100vh - 4rem); overflow: auto; }
+}
+  </style>
+  <script src="reader.js?v=open-folder" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navigasi">
+      <a href="../">← Rak Bacaan</a>
+      <label for="theme">Tema</label>
+      <select id="theme">
+        <option value="auto">Ikuti perangkat</option>
+        <option value="light">Terang</option>
+        <option value="dark" selected>Gelap</option>
+      </select>
+    </nav>
+    <h1 lang="en">Memories of Unbelonging</h1>
+    <div class="reader-layout">
+      <nav class="chapter-nav" aria-labelledby="toc-title">
+        <h2 id="toc-title">Daftar isi</h2>
+        <ul id="daftar-bab"></ul>
+        <p id="toc-current" hidden>Di bab ini</p>
+        <ul id="toc-sections" aria-labelledby="toc-current"></ul>
+      </nav>
+      <div class="reading-panel">
+        <div id="local-chapters" hidden>
+          <button type="button" class="copy-section">Buka folder bab</button>
+          <input type="file" id="chapter-folder" webkitdirectory multiple hidden>
+        </div>
+        <p id="status" role="status">Memuat naskah…</p>
+        <article id="naskah" aria-label="Naskah"></article>
+      </div>
+    </div>
+    <p id="copy-status" class="visually-hidden" role="status"></p>
+    <noscript>Aktifkan JavaScript untuk memilih dan membaca bab.</noscript>
+  </main>
+</body>
+</html>

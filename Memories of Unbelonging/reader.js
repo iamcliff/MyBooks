@@ -70,7 +70,50 @@ function renderParagraph(block) {
   return paragraph;
 }
 
+let sectionLinks = [];
+let activeSection = null;
+let sectionUpdatePending = false;
+
+function updateActiveSection() {
+  if (!sectionLinks.length) return;
+  const readingLine = Math.min(144, window.innerHeight * 0.25);
+  let current = sectionLinks[0];
+  for (const entry of sectionLinks) {
+    if (entry.heading.getBoundingClientRect().top > readingLine) break;
+    current = entry;
+  }
+
+  if (activeSection === current.link) return;
+  activeSection?.removeAttribute('aria-current');
+  activeSection = current.link;
+  activeSection.setAttribute('aria-current', 'location');
+
+  const list = document.querySelector('#toc-sections');
+  const itemBounds = activeSection.getBoundingClientRect();
+  const listBounds = list.getBoundingClientRect();
+  if (itemBounds.top < listBounds.top) {
+    list.scrollTop -= listBounds.top - itemBounds.top;
+  } else if (itemBounds.bottom > listBounds.bottom) {
+    list.scrollTop += itemBounds.bottom - listBounds.bottom;
+  }
+}
+
+function scheduleSectionUpdate() {
+  if (sectionUpdatePending) return;
+  sectionUpdatePending = true;
+  requestAnimationFrame(() => {
+    sectionUpdatePending = false;
+    updateActiveSection();
+  });
+}
+
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('hashchange', scheduleSectionUpdate);
+
 function renderText(text) {
+  sectionLinks = [];
+  activeSection = null;
   const fragment = document.createDocumentFragment();
   let chapter = fragment;
   let container = fragment;
@@ -105,6 +148,7 @@ function renderText(text) {
       tocLink.textContent = heading[2];
       tocItem.append(tocLink);
       tocItems.append(tocItem);
+      sectionLinks.push({ heading: title, link: tocLink });
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-section';
@@ -146,6 +190,7 @@ function renderText(text) {
   if (window.location.hash) {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }
+  scheduleSectionUpdate();
 }
 
 async function fetchText(path) {
@@ -162,10 +207,18 @@ async function listChapterFiles() {
   return sortChapterFiles(entries.filter(entry => entry.type === 'file').map(entry => entry.name));
 }
 
+function chapterOrder(name) {
+  const title = name.slice(0, -4).replace(/[-_]+/g, ' ').trim();
+  if (/^(pendahuluan|introduction)\b/i.test(title)) return 0;
+  if (/^(penutup|kesimpulan|epilog|conclusion|epilogue)\b/i.test(title)) return 2;
+  return 1;
+}
+
 function sortChapterFiles(names) {
+  const collator = new Intl.Collator('id', { numeric: true });
   return [...new Set(names)]
     .filter(name => /^[^/\\]+\.txt$/i.test(name) && !name.startsWith('.'))
-    .sort(new Intl.Collator('id', { numeric: true }).compare);
+    .sort((first, second) => chapterOrder(first) - chapterOrder(second) || collator.compare(first, second));
 }
 
 async function showChapter(file, readChapter) {

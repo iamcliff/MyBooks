@@ -98,18 +98,6 @@ article p { margin-block: .9em; text-align: justify; hyphens: auto; }
   white-space: nowrap;
 }
 
-.chapter-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem .7rem;
-  padding: 0;
-  list-style: none;
-}
-
-.chapter-nav a[aria-current="page"] {
-  font-weight: 700;
-}
-
 html[data-theme="auto"] { color-scheme: light dark; }
 main { max-width: 72rem; }
 .reader-layout { display: grid; gap: clamp(1rem, 4vw, 3rem); }
@@ -120,13 +108,44 @@ main { max-width: 72rem; }
 }
 article { max-width: 75ch; margin-inline: auto; border: 0; }
 article h2, article h3, h1 { color: light-dark(#29251f, #fff); }
-.chapter-nav { display: block; background: light-dark(#f0e9dd, #0a0a0a); padding: 1rem; }
-.chapter-nav ul { display: block; padding-inline-start: 0; margin: .5rem 0; }
-.chapter-nav li + li { margin-block-start: .4rem; }
-.chapter-nav h2 { font-size: 1rem; margin: 0; }
-.chapter-nav p { font-size: .9rem; margin-block-end: .2rem; }
-.chapter-nav .toc-subsection { padding-inline-start: 1rem; }
-.chapter-nav a { color: light-dark(#23568e, #93c5fd); }
+.chapter-nav { display: grid; gap: .75rem; min-width: 0; }
+.toc-panel {
+  min-width: 0;
+  border: 1px solid light-dark(#dbd0bc, #303740);
+  border-radius: .75rem;
+  background: light-dark(#f0e9dd, #0a0a0a);
+  padding: .8rem;
+}
+.toc-panel[hidden] { display: none; }
+.chapter-nav h2 { font-size: .95rem; margin: 0 .5rem .45rem; }
+.chapter-nav ul {
+  list-style: none;
+  padding: 0 .15rem;
+  margin: 0;
+  max-height: 15rem;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.chapter-nav li + li { margin-block-start: .2rem; }
+.chapter-nav a {
+  display: block;
+  padding: .42rem .55rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: .35rem;
+  color: light-dark(#374b60, #bdc9d8);
+  font: .88rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.chapter-nav a:hover { background: light-dark(#e1d9c9, #202832); }
+.chapter-nav a[aria-current] {
+  background: light-dark(#d7e8f7, #1c334d);
+  color: light-dark(#123f65, #d5eaff);
+  border-inline-start-color: light-dark(#2871ad, #93c5fd);
+  font-weight: 700;
+}
+.chapter-nav .toc-subsection { padding-inline-start: .35rem; }
+article h2, article h3 { scroll-margin-top: 1.25rem; }
 [data-citation], [data-reference] {
   color: light-dark(#535b67, #9ca3af);
   -webkit-user-select: none;
@@ -136,11 +155,12 @@ article h2, article h3, h1 { color: light-dark(#29251f, #fff); }
 [data-reference]::before { content: attr(data-reference); }
 [data-reference] { display: block; margin-block: .8em; }
 @media (min-width: 52rem) {
-  .reader-layout { grid-template-columns: 13rem minmax(0, 1fr); align-items: start; }
-  .chapter-nav { position: sticky; top: 1rem; max-height: calc(100vh - 4rem); overflow: auto; }
+  .reader-layout { grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr); align-items: start; }
+  .chapter-nav { position: sticky; top: 1rem; }
+  .chapter-nav ul { max-height: min(38vh, 20rem); }
 }
   </style>
-  <script src="reader.js?v=open-folder" defer></script>
+  <script src="reader.js?v=reading-position" defer></script>
 </head>
 <body>
   <main>
@@ -156,10 +176,14 @@ article h2, article h3, h1 { color: light-dark(#29251f, #fff); }
     <h1 lang="en">Memories of Unbelonging</h1>
     <div class="reader-layout">
       <nav class="chapter-nav" aria-labelledby="toc-title">
-        <h2 id="toc-title">Daftar isi</h2>
-        <ul id="daftar-bab"></ul>
-        <p id="toc-current" hidden>Di bab ini</p>
-        <ul id="toc-sections" aria-labelledby="toc-current"></ul>
+        <div class="toc-panel">
+          <h2 id="toc-title">Daftar isi</h2>
+          <ul id="daftar-bab"></ul>
+        </div>
+        <div class="toc-panel" id="toc-current" hidden>
+          <h2 id="toc-sections-title">Di bab ini</h2>
+          <ul id="toc-sections" aria-labelledby="toc-sections-title"></ul>
+        </div>
       </nav>
       <div class="reading-panel">
         <div id="local-chapters" hidden>

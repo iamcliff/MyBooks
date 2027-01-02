@@ -159,8 +159,36 @@ article h2, article h3 { scroll-margin-top: 1.25rem; }
   .chapter-nav { position: sticky; top: 1rem; }
   .chapter-nav ul { max-height: min(38vh, 20rem); }
 }
+  
+.section-anchor { display: block; height: 0; scroll-margin-top: 1.25rem; }
+@media (max-width: 51.999rem) {
+  article .section-heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem .25rem;
+    background: light-dark(#fffbf4, #121212);
+    border-bottom: 1px solid light-dark(#ded2bc, #384454);
+    font-size: 1rem;
+  }
+  article .section-heading h2 { font-size: 1.15rem; }
+  article .section-heading h3 { font-size: 1rem; }
+  article .subsection > .section-heading {
+    top: var(--chapter-heading-height, 0px);
+    z-index: 1;
+    background: light-dark(#f5eddf, #1d2631);
+  }
+  article .subsection > .section-anchor {
+    scroll-margin-top: calc(var(--chapter-heading-height, 0px) + .5rem);
+  }
+  article .copy-section { min-height: 2.75rem; padding: .35rem .6rem; }
+}
   </style>
-  <script src="reader.js?v=reading-position" defer></script>
+  <script src="reader.js?v=mobile-sticky" defer></script>
 </head>
 <body>
   <main>

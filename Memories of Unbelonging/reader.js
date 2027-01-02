@@ -79,7 +79,7 @@ function updateActiveSection() {
   const readingLine = Math.min(144, window.innerHeight * 0.25);
   let current = sectionLinks[0];
   for (const entry of sectionLinks) {
-    if (entry.heading.getBoundingClientRect().top > readingLine) break;
+    if (entry.anchor.getBoundingClientRect().top > readingLine) break;
     current = entry;
   }
 
@@ -111,7 +111,15 @@ window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
 window.addEventListener('resize', scheduleSectionUpdate);
 window.addEventListener('hashchange', scheduleSectionUpdate);
 
+const headingObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    target.parentElement.style.setProperty('--chapter-heading-height', target.offsetHeight + 'px');
+  }
+  scheduleSectionUpdate();
+});
+
 function renderText(text) {
+  headingObserver.disconnect();
   sectionLinks = [];
   activeSection = null;
   const fragment = document.createDocumentFragment();
@@ -132,6 +140,7 @@ function renderText(text) {
     if (heading) {
       const isChapter = heading[1] === '#';
       const section = document.createElement('section');
+      section.className = isChapter ? 'chapter' : 'subsection';
       (isChapter ? fragment : chapter).append(section);
       if (isChapter) chapter = section;
       container = section;
@@ -140,15 +149,17 @@ function renderText(text) {
       row.className = 'section-heading';
       const title = document.createElement(isChapter ? 'h2' : 'h3');
       title.textContent = heading[2];
-      title.id = 'bagian-' + ++headingCount;
+      const anchor = document.createElement('span');
+      anchor.className = 'section-anchor';
+      anchor.id = 'bagian-' + ++headingCount;
       const tocItem = document.createElement('li');
       if (!isChapter) tocItem.className = 'toc-subsection';
       const tocLink = document.createElement('a');
-      tocLink.href = '#' + title.id;
+      tocLink.href = '#' + anchor.id;
       tocLink.textContent = heading[2];
       tocItem.append(tocLink);
       tocItems.append(tocItem);
-      sectionLinks.push({ heading: title, link: tocLink });
+      sectionLinks.push({ anchor, link: tocLink });
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-section';
@@ -156,7 +167,7 @@ function renderText(text) {
       button.setAttribute('aria-label', 'Salin bagian ' + heading[2]);
       button.addEventListener('click', () => copySection(section, button, heading[2]));
       row.append(title, button);
-      section.append(row);
+      section.append(anchor, row);
     } else if (photo && /\.(avif|gif|jpe?g|png|webp)$/i.test(photo[1].trim())) {
       const filename = photo[1].trim();
       const caption = photo[2]?.trim() || '';
@@ -185,6 +196,10 @@ function renderText(text) {
   }
 
   article.replaceChildren(fragment);
+  for (const heading of article.querySelectorAll('.chapter > .section-heading')) {
+    heading.parentElement.style.setProperty('--chapter-heading-height', heading.offsetHeight + 'px');
+    headingObserver.observe(heading);
+  }
   toc.replaceChildren(tocItems);
   document.querySelector('#toc-current').hidden = headingCount === 0;
   if (window.location.hash) {
